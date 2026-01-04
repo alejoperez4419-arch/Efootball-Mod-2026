@@ -1,0 +1,236 @@
+/* === ESTILO GAMER MODERNO | PALETA CYBER ROJO + CYAN === */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@400;600;800&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: #0b0505;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* CENTRAR TODO SIEMPRE */
+.wrapper-center {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* SECCIONES */
+section {
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(40, 10, 10, 0.75);
+    padding: 25px;
+    border-radius: 18px;
+    backdrop-filter: blur(7px);
+    border: 1px solid rgba(255, 60, 60, 0.6);
+    box-shadow: 0 0 25px rgba(255, 50, 50, 0.45);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 60, 60, 0.6);
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+#finalImage {
+    width: 20px;
+}
+
+/* BOTONES */
+button {
+    width: 90%;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(90deg, #ff2a2a, #00f2ff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #ff2a2a;
+}
+
+/* OCULTAR RADIO */
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    opacity: 0;
+}
+
+/* PLATFORMS */
+.platforms {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.platform {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* SELECCIONADA */
+.platform.selected {
+    background: #ff2a2a;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 42, 42, 0.7);
+}
+
+.platform input[type="radio"]:checked+img {
+    filter: drop-shadow(0 0 12px #ff2a2a);
+    transform: scale(1.15);
+}
+
+.platform img {
+    width: 40px;
+    transition: 0.3s;
+}
+
+/* OPTIONS */
+.options label {
+    display: block;
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.options label.selected {
+    background: #00f2ff;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(0, 242, 255, 0.7);
+}
+
+.options img {
+    width: 25px;
+    margin-right: 8px;
+}
+
+/* LOADING BAR */
+#loadingBar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#loadingFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff2a2a, #00f2ff);
+    border-radius: 20px;
+    transition: 0.1s;
+    box-shadow: 0 0 10px rgba(255, 42, 42, 0.8);
+    transition: width 1s ease-in-out;
+
+}
+
+/* LOGO */
+.titulo_logo {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    section {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+
+    .platforms {
+        gap: 10px;
+    }
+}
+
+/* === SPINNER BUSCANDO JUGADOR === */
+#spinner {
+    margin: 25px auto;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner-icon {
+    font-size: 48px;
+    color: #00f2ff;
+    animation: spinSmooth 1.5s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+    filter: drop-shadow(0 0 12px rgba(0, 242, 255, 0.9));
+}
+
+/* Animación suave y profesional */
+@keyframes spinSmooth {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+#checkmark {
+    margin-top: 25px;
+    animation: popCheck 0.5s ease-out forwards;
+    filter: drop-shadow(0 0 15px #00f2ff);
+}
+
+@keyframes popCheck {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
